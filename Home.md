@@ -3,6 +3,19 @@
 **English is the canonical wiki language.** Japanese companion pages are maintained where practical.  
 [日本語版はこちら](Home-ja)
 
+## What game is this?
+
+This repository is building a **Godot 4 simulation sandbox** where the player describes what they want to happen in the world, installs or drafts rule packages, and then watches the simulation evolve over time.
+
+In simple terms:
+
+- you give the world a task or mechanic idea
+- the system proposes or installs rules
+- the simulation applies those rules to characters and world state
+- you inspect the results, clone or adjust rules, and continue iterating
+
+Right now, the repository is closer to a **desktop shell / gameplay prototype** than a finished game with story content or full production UX.
+
 ## Project at a glance
 
 `ai-world-rule-engine` is a Godot 4 world simulation project centered on **data-driven rule packages** and a **deterministic desktop runtime**.
