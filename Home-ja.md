@@ -1,0 +1,45 @@
+# AI World Rule Engine Wiki 日本語版
+
+**英語版を正本**とし、日本語版は可能な範囲で追従します。  
+[English version](Home)
+
+## プロジェクト概要
+
+`ai-world-rule-engine` は、**データ駆動のルールパッケージ**と**決定論的なデスクトップ実行系**を軸にした Godot 4 ベースのワールドシミュレーションです。
+
+- アクティブな本体: [`godot-world/`](https://github.com/seeton/ai-world-rule-engine/tree/main/godot-world)
+- リポジトリ概要: [`README.md`](https://github.com/seeton/ai-world-rule-engine/blob/main/README.md)
+- コントリビュート手順: [`CONTRIBUTING.md`](https://github.com/seeton/ai-world-rule-engine/blob/main/CONTRIBUTING.md)
+- ルールパッケージ仕様: [`godot-world/docs/rule_packages.md`](https://github.com/seeton/ai-world-rule-engine/blob/main/godot-world/docs/rule_packages.md)
+
+リポジトリ直下の旧 Node アプリはレガシー資産であり、この wiki では主実行系として扱いません。
+
+## 主要テーマ
+
+1. **Godot 4 デスクトップ実行系**。`WorldState` は autoload singleton として動作します。
+2. **安全な宣言的ルールパッケージ**。埋め込みスクリプトではなく JSON で管理します。
+3. **issue 駆動開発**。`.agent-workspaces/` 配下の repo-local worktree を使います。
+
+## まず読むページ
+
+- [Architecture-ja](Architecture-ja)
+- [Workflow-ja](Workflow-ja)
+- [Roadmap-ja](Roadmap-ja)
+
+## 現在のリポジトリ構成
+
+- `godot-world/project.godot` - Godot プロジェクトの入口
+- `godot-world/scenes/Main.tscn` - デスクトップシェルのメインシーン
+- `godot-world/scripts/core/` - ワールド状態とシミュレーション実行系
+- `godot-world/scripts/ui/` - デスクトップ UI シェル
+- `godot-world/rules/schema/` - ルールパッケージ schema
+- `godot-world/rules/packages/` - 組み込みルールパッケージ
+
+## この wiki の扱い
+
+この wiki は、既存ドキュメントと GitHub issue をもとに作成しています。内容は次の 2 種類を分けて整理します。
+
+- **現時点で repo から確認できる事実**
+- **open issue による今後の計画**
+
+今の構成は [Architecture-ja](Architecture-ja)、今後の計画は [Roadmap-ja](Roadmap-ja) を参照してください。
