@@ -2,61 +2,73 @@
 
 [English version](Workflow)
 
-## デフォルトの開発フロー
+## デフォルトのリポジトリフロー
 
 このリポジトリの標準フローは **issue -> repo-local worktree -> branch -> PR** です。
 
 1. まず GitHub issue を起点にします。
-2. `.agent-workspaces/<issue-or-scope>/` に repo-local worktree を作成または再利用します。
-3. `feat/<issue>-slug` や `docs/<issue>-slug` のように issue に対応する branch を使います。
-4. issue に紐づく PR を作成します。
+2. `.agent-workspaces/issue-<number>/` に repo-local worktree を作成または再利用します。
+3. shared code を触る前に issue / worktree の組を claim します。
+4. `feat/<issue>-slug` や `docs/<issue>-slug` のように issue に対応する branch を使います。
+5. issue に紐づく PR を作成します。
 
 `CONTRIBUTING.md` では、repo 外やホームディレクトリ配下に余分な clone / checkout を作らないことが明示されています。
 
-## バージョン管理
+## Guard 付き worktree 運用
 
-gameplay/runtime の実装ラインは `0.1.0-alpha.1` から始めます。
+この repo では、マルチエージェント前提で安全に進めるための guard workflow が文書化されています。
 
-対象は、Godot world の本実装に向けた gameplay/runtime 機能です。たとえば:
+代表的なコマンドは次の通りです。
 
-- `world-order`
-- ゲーム内 rule tree 表示
-- ルール適用解除と lifecycle controls
+```bash
+bash scripts/worktree.sh ensure <issue-number> <branch-name>
+bash scripts/agent_guard.sh claim-issue <issue-number> .agent-workspaces/issue-<number>
+bash scripts/agent_guard.sh status
+```
 
-PoC4 は並行する PoC として扱い、版番号を進める主基準にはしません。
+PR に更新を push する前には、その PR の ownership も claim する運用が記載されています。
 
-`1.0.0` までの運用ルール:
+また、次のような排他的に扱うべき操作は `bash scripts/agent_guard.sh run-exclusive ...` を通す前提です。
 
-1. 大きな gameplay/runtime 機能追加では **minor** を上げる
-2. 同じリリース対象の alpha 更新では **alpha.N** を進める
-3. バグ修正や保守中心の更新では **patch** を上げる
+- `git checkout`
+- `git clean`
+- `npm install`
+- server 起動コマンド
 
-例:
+この方針は [Issue #10](https://github.com/seeton/ai-world-rule-engine/issues/10)、[Issue #11](https://github.com/seeton/ai-world-rule-engine/issues/11)、[Issue #27](https://github.com/seeton/ai-world-rule-engine/issues/27) と整合しています。
 
-- `0.1.0-alpha.1`: 最初の alpha
-- `0.1.0-alpha.2`: 同じ対象の次の alpha 更新
-- `0.2.0-alpha.1`: 次の大きな機能追加を含む alpha
+## Godot の起動フロー
 
-## マルチエージェント前提
+Godot 作業では、repo root 直下ではなく issue worktree 側から起動するフローが文書化されています。
 
-この repo は、各エージェントが次を 1 つずつ所有する形を前提にしています。
+```bash
+bash scripts/launch_godot.sh <issue-number>
+```
 
-- 1 issue
-- 1 worktree
-- 1 branch
-- 1 PR
+便利な派生例:
 
-調整役の作業と実装作業は分け、変更箇所が強く衝突するなら同時並行ではなく順番に進めます。
+- `bash scripts/launch_godot.sh <issue-number> --dry-run`
+- `bash scripts/launch_godot.sh <issue-number> -- --editor`
 
-## Repo-local workspace 規約
+これにより、起動対象を claim 済み worktree と現在の issue scope に揃えられます。
 
-文書化されている規約は次の通りです。
+## 文書変更の進め方
 
-- 推奨位置は `.agent-workspaces/<issue-or-scope>/`
-- scratch artifact は repo-local の ignore 済みパスに置く
-- `/Users/seeton`、`~` などホームディレクトリ配下に追加 clone を作らない
+repo の workflow 文書では、**ユーザー側 validation を必要としない変更は、local edit で止めず commit / push / PR まで進める** ことも明記されています。
 
-この方針は agent guard workflow と整合しており、さらに [Issue #10](https://github.com/seeton/ai-world-rule-engine/issues/10) と [Issue #11](https://github.com/seeton/ai-world-rule-engine/issues/11) で整理が進んでいます。
+特に該当するのは次のような変更です。
+
+- ドキュメント
+- 非対話的な code / config 更新
+- プレイヤー側確認を必要としない変更
+
+ただし GitHub wiki は PR の対象 repo とは別の wiki repo で管理されるため、実務上は wiki repo 側で通常の git commit / push を行って公開します。
+
+## review / merge 方針
+
+対象 workflow が Copilot の自動 review を前提にしている場合、その PR は **自動 review が完了するまで merge しない** 方針です。
+
+一方で、自動 review が未設定または利用不可の PR では、通常の human review と merge 判断に従います。
 
 ## ルールパッケージの貢献モデル
 
@@ -73,6 +85,17 @@ PoC4 は並行する PoC として扱い、版番号を進める主基準には�
 - `forked_from`
 - `suggested_pr_target`
 
+パッケージ側の詳細は [Rule-Packages-ja](Rule-Packages-ja) を参照してください。
+
+## バージョン管理
+
+document 済みの gameplay/runtime 実装ラインは **`0.1.0-alpha.1`** から始まります。
+
+- 大きな gameplay/runtime 機能追加では **minor** を上げる
+- 同じ対象リリースの次の反復では **alpha suffix** を進める
+- バグ修正や保守中心では **patch** を上げる
+- PoC4 の Codex 連携は **並行する PoC** として扱い、alpha 版番号を進める主基準にはしない
+
 ## Validation の現状
 
-repo にはパッケージ構造やレビュー期待値の記述がありますが、コントリビューター向けの validation コマンド体系はまだ roadmap 項目です。進捗は [Issue #7](https://github.com/seeton/ai-world-rule-engine/issues/7) を参照してください。
+repo にはパッケージ構造や review 期待値の記述がありますが、コントリビューター向け validation コマンド体系はまだ roadmap 項目です。進捗は [Issue #7](https://github.com/seeton/ai-world-rule-engine/issues/7) を参照してください。

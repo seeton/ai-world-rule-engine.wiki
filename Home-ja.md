@@ -1,79 +1,72 @@
 # AI World Rule Engine Wiki 日本語版
 
-**英語版を正本**とし、日本語版は可能な範囲で追従します。  
+**英語版と日本語版を可能な範囲で並行更新**します。
 [English version](Home)
 
-## これはどんなゲーム？
+## これはどんなプロジェクト？
 
-このリポジトリが目指しているのは、**Godot 4 ベースのシミュレーション sandbox** です。プレイヤーが「世界で何を起こしたいか」「どんな仕組みを追加したいか」を入力し、ルールパッケージを導入または作成し、その結果として世界やキャラクターがどう変化するかを観察します。
+このプロジェクトが目指しているのは、**Godot 4 ベースのワールドシミュレーション sandbox** です。
 
-かなり単純化すると、次の流れです。
+プレイヤーが「世界で何を起こしたいか」「どんな仕組みを追加したいか」を入力し、その要求に対応するルールパッケージを提案・導入し、世界やキャラクターや物体がどう変わるかを観察していきます。
 
-- プレイヤーがやりたいことや仕組みの案を出す
-- システムが対応するルールを提案または導入する
-- シミュレーションがそのルールを world state に反映する
-- 結果を見ながら、ルールを複製したり調整したりして発展させる
+かなり平たく言うと、次の流れです。
 
-現状は、完成済みのゲーム本編というより **デスクトップシェル / ゲームプレイ試作** に近い段階です。
+- プレイヤーが起こしたいことを言う
+- システムがそれをルールに変換・提案する
+- シミュレーションが world state を更新する
+- 結果を見て、ルールを増やしたり調整したりする
 
-## プロジェクト概要
+現状は完成済みのゲーム本編ではなく、**試作ラインのプロジェクト**です。ただし、すでに playable scene、GM 経由の inspection 導線、rule package のデータ駆動フローまでは repo から確認できます。
 
-`ai-world-rule-engine` は、**データ駆動のルールパッケージ**と**決定論的なデスクトップ実行系**を軸にした Godot 4 ベースのワールドシミュレーションです。
+## 現在の体験をひとことで言うと
 
-- アクティブな本体: [`godot-world/`](https://github.com/seeton/ai-world-rule-engine/tree/main/godot-world)
-- リポジトリ概要: [`README.md`](https://github.com/seeton/ai-world-rule-engine/blob/main/README.md)
-- コントリビュート手順: [`CONTRIBUTING.md`](https://github.com/seeton/ai-world-rule-engine/blob/main/CONTRIBUTING.md)
-- ルールパッケージ仕様: [`godot-world/docs/rule_packages.md`](https://github.com/seeton/ai-world-rule-engine/blob/main/godot-world/docs/rule_packages.md)
+`ai-world-rule-engine` は、[`godot-world/`](https://github.com/seeton/ai-world-rule-engine/tree/main/godot-world) 配下の Godot プロジェクトを中心に進んでいます。
+
+今の repo には大きく 3 つの層があります。
+
+1. **playable world 導線**: `scenes/Main.tscn` から始まるゲーム側の導線
+2. **GM / inspector 導線**: ルール・エンティティ・world state を確認する現在の UI
+3. **データ駆動ルール導線**: 任意スクリプトではなく宣言的 JSON rule package でメカニクスを扱う流れ
 
 リポジトリ直下の旧 Node アプリはレガシー資産であり、この wiki では主実行系として扱いません。
-
-## 主要テーマ
-
-1. **Godot 4 デスクトップ実行系**。`WorldState` は autoload singleton として動作します。
-2. **安全な宣言的ルールパッケージ**。埋め込みスクリプトではなく JSON で管理します。
-3. **issue 駆動開発**。`.agent-workspaces/` 配下の repo-local worktree を使います。
-
-## バージョン管理
-
-gameplay/runtime の実装ラインは `0.1.0-alpha.1` から始めます。
-
-この版番号は、Godot world 側の機能実装を対象に進みます。現在の代表例は次の通りです。
-
-- `world-order`
-- ゲーム内の rule tree 表示
-- ルール適用解除と関連する lifecycle controls
-
-PoC4 は並行する proof-of-concept です。alpha 版番号そのものを進める基準にはしません。
-
-`1.0.0` までは `0.x.y` の SemVer 風ルールで管理します。
-
-- 大きな gameplay/runtime 機能追加では **minor** を上げる  
-  例: `0.1.0-alpha.2` -> `0.2.0-alpha.1`
-- 同じリリース対象の alpha 更新では **prerelease suffix** を上げる  
-  例: `0.1.0-alpha.1` -> `0.1.0-alpha.2`
-- バグ修正や保守中心の更新では **patch** を上げる  
-  例: `0.1.0` -> `0.1.1`
 
 ## まず読むページ
 
 - [Architecture-ja](Architecture-ja)
 - [Workflow-ja](Workflow-ja)
+- [Rule-Packages-ja](Rule-Packages-ja)
+- [Rule-Model-ja](Rule-Model-ja)
 - [Roadmap-ja](Roadmap-ja)
 
 ## 現在のリポジトリ構成
 
 - `godot-world/project.godot` - Godot プロジェクトの入口
-- `godot-world/scenes/Main.tscn` - デスクトップシェルのメインシーン
-- `godot-world/scripts/core/` - ワールド状態とシミュレーション実行系
-- `godot-world/scripts/ui/` - デスクトップ UI シェル
+- `godot-world/scenes/Main.tscn` - 現在のメインシーン
+- `godot-world/scripts/core/` - `WorldState`、runtime、template の中核
+- `godot-world/scripts/ui/` - GM / desktop inspector UI
+- `godot-world/scripts/game/` - ワールド側の gameplay script
 - `godot-world/rules/schema/` - ルールパッケージ schema
-- `godot-world/rules/packages/` - 組み込みルールパッケージ
+- `godot-world/rules/packages/` - 組み込み rule package
+- `godot-world/docs/` - repo 側の詳細文書
+
+## バージョン管理方針
+
+document 済みの gameplay/runtime 実装ラインは **`0.1.0-alpha.1`** から始まります。
+
+- alpha ラインは、rule hierarchy、overlay、lifecycle control、world-order 系のような **本筋の gameplay/runtime 機能** を対象に進めます。
+- PoC4 の Codex 連携は **並行する PoC** として扱い、alpha 版番号を進める主基準にはしません。
+- `1.0.0` までの運用は次の通りです。
+  - 大きな gameplay/runtime 機能追加では **minor** を上げる
+  - 同じ対象リリースの継続 alpha では **alpha suffix** を上げる
+  - バグ修正や保守中心では **patch** を上げる
 
 ## この wiki の扱い
 
-この wiki は、既存ドキュメントと GitHub issue をもとに作成しています。内容は次の 2 種類を分けて整理します。
+この wiki は、次の情報源をもとに整理しています。
 
-- **現時点で repo から確認できる事実**
-- **open issue による今後の計画**
+- repo から確認できる現在の事実
+- repo の workflow 文書
+- GitHub の open issue で追跡している今後の計画
 
-今の構成は [Architecture-ja](Architecture-ja)、今後の計画は [Roadmap-ja](Roadmap-ja) を参照してください。
+**現在の構成**は [Architecture-ja](Architecture-ja)、[Rule-Packages-ja](Rule-Packages-ja)、[Rule-Model-ja](Rule-Model-ja) を参照してください。
+**今後の計画**は [Roadmap-ja](Roadmap-ja) を参照してください。
