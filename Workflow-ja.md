@@ -13,6 +13,30 @@
 
 `CONTRIBUTING.md` では、repo 外やホームディレクトリ配下に余分な clone / checkout を作らないことが明示されています。
 
+## バージョン管理
+
+gameplay/runtime の実装ラインは `0.1.0-alpha.1` から始めます。
+
+対象は、Godot world の本実装に向けた gameplay/runtime 機能です。たとえば:
+
+- `world-order`
+- ゲーム内 rule tree 表示
+- ルール適用解除と lifecycle controls
+
+PoC4 は並行する PoC として扱い、版番号を進める主基準にはしません。
+
+`1.0.0` までの運用ルール:
+
+1. 大きな gameplay/runtime 機能追加では **minor** を上げる
+2. 同じリリース対象の alpha 更新では **alpha.N** を進める
+3. バグ修正や保守中心の更新では **patch** を上げる
+
+例:
+
+- `0.1.0-alpha.1`: 最初の alpha
+- `0.1.0-alpha.2`: 同じ対象の次の alpha 更新
+- `0.2.0-alpha.1`: 次の大きな機能追加を含む alpha
+
 ## マルチエージェント前提
 
 この repo は、各エージェントが次を 1 つずつ所有する形を前提にしています。

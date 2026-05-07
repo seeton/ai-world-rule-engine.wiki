@@ -33,6 +33,27 @@
 2. **安全な宣言的ルールパッケージ**。埋め込みスクリプトではなく JSON で管理します。
 3. **issue 駆動開発**。`.agent-workspaces/` 配下の repo-local worktree を使います。
 
+## バージョン管理
+
+gameplay/runtime の実装ラインは `0.1.0-alpha.1` から始めます。
+
+この版番号は、Godot world 側の機能実装を対象に進みます。現在の代表例は次の通りです。
+
+- `world-order`
+- ゲーム内の rule tree 表示
+- ルール適用解除と関連する lifecycle controls
+
+PoC4 は並行する proof-of-concept です。alpha 版番号そのものを進める基準にはしません。
+
+`1.0.0` までは `0.x.y` の SemVer 風ルールで管理します。
+
+- 大きな gameplay/runtime 機能追加では **minor** を上げる  
+  例: `0.1.0-alpha.2` -> `0.2.0-alpha.1`
+- 同じリリース対象の alpha 更新では **prerelease suffix** を上げる  
+  例: `0.1.0-alpha.1` -> `0.1.0-alpha.2`
+- バグ修正や保守中心の更新では **patch** を上げる  
+  例: `0.1.0` -> `0.1.1`
+
 ## まず読むページ
 
 - [Architecture-ja](Architecture-ja)
