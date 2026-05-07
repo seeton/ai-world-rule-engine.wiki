@@ -34,6 +34,7 @@
 
 - [Architecture-ja](Architecture-ja)
 - [Workflow-ja](Workflow-ja)
+- [PoC-Tracks-ja](PoC-Tracks-ja)
 - [Rule-Packages-ja](Rule-Packages-ja)
 - [Rule-Model-ja](Rule-Model-ja)
 - [Roadmap-ja](Roadmap-ja)
@@ -69,4 +70,5 @@ document 済みの gameplay/runtime 実装ラインは **`0.1.0-alpha.1`** か�
 - GitHub の open issue で追跡している今後の計画
 
 **現在の構成**は [Architecture-ja](Architecture-ja)、[Rule-Packages-ja](Rule-Packages-ja)、[Rule-Model-ja](Rule-Model-ja) を参照してください。
+**各 PoC でやってきたこと / 進行中のこと**は [PoC-Tracks-ja](PoC-Tracks-ja) を参照してください。
 **今後の計画**は [Roadmap-ja](Roadmap-ja) を参照してください。

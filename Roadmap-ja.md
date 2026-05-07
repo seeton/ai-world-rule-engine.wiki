@@ -4,6 +4,8 @@
 
 このページは、現在 open の issue をもとにバックログを整理した**要約版**です。厳密な scope や acceptance criteria は各 issue 本文を正本として扱ってください。
 
+各 PoC で何をやってきたか、いま何を進めているかをまとめて見たい場合は [PoC-Tracks-ja](PoC-Tracks-ja) を参照してください。
+
 ## ドキュメントとワークフロー
 
 | Issue | 主題 | 予定されている成果 |

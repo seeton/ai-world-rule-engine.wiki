@@ -34,6 +34,7 @@ The older repo-root Node app remains legacy material and is **not** the primary 
 
 - [Architecture](Architecture)
 - [Workflow](Workflow)
+- [PoC Tracks](PoC-Tracks)
 - [Rule Packages](Rule-Packages)
 - [Rule Model](Rule-Model)
 - [Roadmap](Roadmap)
@@ -68,4 +69,4 @@ This wiki is built from:
 - workflow rules documented in repository docs
 - planned work tracked in open GitHub issues
 
-Use [Architecture](Architecture), [Rule Packages](Rule-Packages), and [Rule Model](Rule-Model) for the **current shape** of the project. Use [Roadmap](Roadmap) for the **planned backlog**.
+Use [Architecture](Architecture), [Rule Packages](Rule-Packages), and [Rule Model](Rule-Model) for the **current shape** of the project. Use [PoC Tracks](PoC-Tracks) for what each PoC has already delivered and what is still active. Use [Roadmap](Roadmap) for the **planned backlog**.

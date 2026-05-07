@@ -4,6 +4,8 @@
 
 This page is a curated summary of the current open issues shaping the repository backlog. Use the issue bodies as the source of truth for exact scope and acceptance criteria.
 
+For a narrative view of what each PoC has already delivered and what is still active, see [PoC Tracks](PoC-Tracks).
+
 ## Documentation and workflow
 
 | Issue | Focus | Planned result |
